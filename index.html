@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjM0Y2RjMzdkODYzZjgzOWY1NDQyMjUyNzQ2YjMyNjcyMzlkNGI5NWQiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMzAzNDI3MjA5NzY4ODg1MjcwOSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2FhZjRhNGUzNDYxMGViNjNfaW5kZXguaHRtbC0yNzMifSwiZXhwIjoxNzc1MjQ2NjYxLCJpYXQiOjE3NzUyNDMwNjEsImFsZyI6IlJTMjU2In0.L4GF3rhc8GoN1MbqKl8IxvWdSuI2jJed8aUKDMzIdpbLAAvgTNao1IvsCSUB-r71HKeuL3CCuc8ApqS6WMo6BMQXJFyl1bZJa-41b2pq4Byu-bGIvLA-An70LOc2t9kUdnB533uqm_Mcrhvvl30xIKmKLbdBQvykDidHyAqeR6v5BvySwk1YkvaN8ZzWtCTxBgQywx1_YbXE2ZnT1XBmKpBO9aWejMNQzi000sMbBr3zWfC9HmGJQY0XyG7EE0AwG7Nu8s4KGHneLlsxX2sUhEidZTDY-PtLkF8Vcl7ANl3pylf5zd4PbWBbyHzwfzYQvRF3Xis5pF1My4yZ-WO8xw","c_aaf4a4e34610eb63_index.html-273")</script><script>(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios - Facultad de Ingeniería UC</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- html2canvas para exportar a imagen -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+    <!-- jsPDF para exportar a PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ucblue: {
+                            DEFAULT: '#002855',
+                            light: '#003F87',
+                            dark: '#001A38'
+                        },
+                        ucgold: {
+                            DEFAULT: '#F2A900',
+                            light: '#FFC627',
+                            dark: '#C88A00'
+                        },
+                        neutralbg: '#F8FAFC'
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                        'card': '0 2px 10px rgba(0, 0, 0, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #F8FAFC; 
+            color: #334155;
+        }
+        
+        /* Animaciones */
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Toast */
+        .toast { transition: opacity 0.3s, transform 0.3s; }
+        
+        /* Estilos Profesionales para la Matriz de Horarios */
+        .tabla-horario-container {
+            overflow-x: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            background: white;
+            border: 1px solid #E2E8F0;
+        }
+        .grid-horario {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .grid-horario th, .grid-horario td {
+            border-right: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0; /* Padding cero para relleno total */
+            height: 65px; 
+            text-align: center;
+            vertical-align: middle;
+            position: relative;
+        }
+        .grid-horario th {
+            background-color: #F1F5F9;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #475569;
+            padding: 0.75rem 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        .grid-horario td.hora-col {
+            background-color: #F8FAFC;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #64748B;
+            width: 110px;
+        }
+        .grid-horario td:last-child, .grid-horario th:last-child { border-right: none; }
+        .grid-horario tr:last-child td { border-bottom: none; }
+        
+        /* Contenido de la celda de la materia (RELLENO TOTAL) */
+        .materia-bloque {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 0.25rem;
+            font-size: 0.75rem;
+            line-height: 1.2;
+            transition: all 0.2s;
+            cursor: default;
+        }
+        /* Para dar un efecto visual de hover sin alterar el layout */
+        .materia-bloque:hover {
+            filter: brightness(0.95);
+        }
+
+        /* Estilos personalizados para el scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-y-0{top:0px;bottom:0px}.bottom-2{bottom:0.5rem}.bottom-5{bottom:1.25rem}.left-0{left:0px}.right-4{right:1rem}.right-5{right:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-5{margin-left:1.25rem}.ml-7{margin-left:1.75rem}.mr-1{margin-right:0.25rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-20{height:5rem}.h-72{height:18rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-1\/6{width:16.666667%}.w-20{width:5rem}.w-full{width:100%}.w-px{width:1px}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-grow{flex-grow:1}.resize-y{resize:vertical}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-x-8 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem * var(--tw-space-x-reverse));margin-left:calc(2rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-b-\[3px\]{border-bottom-width:3px}.border-t{border-top-width:1px}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-ucblue{--tw-border-opacity:1;border-color:rgb(0 40 85 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-\[\#fafafa\]{--tw-bg-opacity:1;background-color:rgb(250 250 250 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-ucblue{--tw-bg-opacity:1;background-color:rgb(0 40 85 / var(--tw-bg-opacity, 1))}.bg-ucblue-dark{--tw-bg-opacity:1;background-color:rgb(0 26 56 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-4{padding-left:1rem;padding-right:1rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-3{padding-left:0.75rem}.pr-3{padding-right:0.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-ucblue{--tw-text-opacity:1;color:rgb(0 40 85 / var(--tw-text-opacity, 1))}.text-ucgold-light{--tw-text-opacity:1;color:rgb(255 198 39 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-card{--tw-shadow:0 2px 10px rgba(0, 0, 0, 0.06);--tw-shadow-colored:0 2px 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-gray-300:hover{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.hover\:border-red-200:hover{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-ucblue-light:hover{--tw-bg-opacity:1;background-color:rgb(0 63 135 / var(--tw-bg-opacity, 1))}.hover\:text-gray-400:hover{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.hover\:text-gray-800:hover{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.hover\:text-red-600:hover{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.focus\:border-ucblue:focus{--tw-border-opacity:1;border-color:rgb(0 40 85 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-ucblue:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(0 40 85 / var(--tw-ring-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-50:disabled{opacity:0.5}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:block{display:block}.md\:w-auto{width:auto}.md\:flex-none{flex:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Principal Institucional -->
+    <header class="bg-ucblue text-white shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-white/10 p-2.5 rounded-lg border border-white/20 backdrop-blur-sm">
+                    <i class="fa-solid fa-building-columns text-ucgold-light text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Gestor de Horarios</h1>
+                    <p class="text-sm text-blue-200 font-medium tracking-wide">Facultad de Ingeniería - Universidad de Carabobo</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-ucblue-dark px-4 py-2 rounded-md border border-white/10 shadow-inner flex items-center gap-2">
+                    <i class="fa-solid fa-server text-ucgold-light text-xs"></i>
+                    <span id="db-status" class="text-xs font-semibold">Base de datos vacía</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación Profesional (Tabs) -->
+    <div class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex space-x-8 overflow-x-auto" aria-label="Tabs">
+                <button onclick="switchTab('buscador')" id="tab-buscador" class="whitespace-nowrap py-4 px-1 border-b-[3px] font-semibold text-sm transition-colors border-ucblue text-ucblue flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Buscar Materias
+                </button>
+                <button onclick="switchTab('horario')" id="tab-horario" class="whitespace-nowrap py-4 px-1 border-b-[3px] font-medium text-sm transition-colors border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-day"></i> Mi Horario
+                </button>
+                <button onclick="switchTab('admin')" id="tab-admin" class="whitespace-nowrap py-4 px-1 border-b-[3px] font-medium text-sm transition-colors border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Actualizar Base de Datos
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- ================= VISTA: BUSCADOR ================= -->
+        <div id="view-buscador" class="block fade-in">
+            <!-- Filtros -->
+            <section class="bg-white p-6 rounded-xl shadow-card border border-gray-100 mb-8">
+                <div class="flex items-center gap-2 mb-5">
+                    <i class="fa-solid fa-filter text-gray-400"></i>
+                    <h2 class="text-lg font-semibold text-gray-800">Criterios de Búsqueda</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Código o Nombre</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-regular fa-folder-open text-gray-400"></i>
+                            </div>
+                            <input type="text" id="searchInput" class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-ucblue focus:border-ucblue transition-shadow bg-gray-50 focus:bg-white" placeholder="Ej. DI2013 o DIBUJO">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Profesor</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-regular fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" id="profInput" class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-ucblue focus:border-ucblue transition-shadow bg-gray-50 focus:bg-white" placeholder="Ej. ZAMORA">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Sección</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-hashtag text-gray-400"></i>
+                            </div>
+                            <input type="text" id="secInput" class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-ucblue focus:border-ucblue transition-shadow bg-gray-50 focus:bg-white" placeholder="Ej. 01">
+                        </div>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="clearFilters()" class="w-full bg-white text-gray-600 font-medium px-4 py-2.5 rounded-lg text-sm hover:bg-gray-50 transition border border-gray-200 shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-500" id="resultsCount">Base inactiva</span>
+                </div>
+            </section>
+
+            <!-- Resultados -->
+            <div id="materiasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden"></div>
+            
+            <!-- Estado Vacío -->
+            <div id="emptyState" class="flex flex-col items-center justify-center py-20 bg-white rounded-xl border border-gray-100 shadow-card">
+                <div class="bg-gray-50 w-20 h-20 rounded-full flex items-center justify-center mb-5 border border-gray-100">
+                    <i class="fa-regular fa-folder-open text-3xl text-gray-300"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-800" id="emptyStateTitle">No hay datos disponibles</h3>
+                <p class="text-sm text-gray-500 mt-2 max-w-md text-center" id="emptyStateDesc">Dirígete a la pestaña "Actualizar Base de Datos" para cargar la matriz de horarios del semestre actual.</p>
+            </div>
+        </div>
+
+        <!-- ================= VISTA: MI HORARIO (EXPORTABLE) ================= -->
+        <div id="view-horario" class="hidden fade-in">
+            <!-- Controles de Mi Horario -->
+            <div class="bg-white p-5 rounded-xl shadow-card border border-gray-100 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800 tracking-tight">Matriz de Horario Personal</h2>
+                    <p class="text-sm text-gray-500">Formato oficial por bloques de la Facultad de Ingeniería</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 w-full md:w-auto">
+                    <!-- Botón Exportar PDF -->
+                    <button id="btn-export-pdf" onclick="exportarHorario('pdf')" class="flex-1 md:flex-none bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-file-pdf"></i> PDF
+                    </button>
+                    <!-- Botón Exportar PNG -->
+                    <button id="btn-export-png" onclick="exportarHorario('png')" class="flex-1 md:flex-none bg-ucblue hover:bg-ucblue-light text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-image"></i> PNG
+                    </button>
+                    <div class="w-px h-8 bg-gray-200 hidden md:block mx-1"></div>
+                    <!-- Botón Borrar -->
+                    <button onclick="limpiarMiHorario()" class="flex-1 md:flex-none bg-white text-gray-500 hover:text-red-600 hover:bg-red-50 border border-gray-200 hover:border-red-200 px-4 py-2 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-trash-can"></i> Borrar Todo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor a Exportar -->
+            <div id="horario-export-area" class="bg-white p-6 rounded-xl shadow-card border border-gray-100 mb-8">
+                <!-- Cabecera Oculta (solo visible en exportación) -->
+                <div id="export-header" class="hidden mb-6 pb-4 border-b-2 border-ucblue">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-building-columns text-ucblue text-3xl"></i>
+                        <div>
+                            <h2 class="text-2xl font-bold text-ucblue uppercase tracking-wider">Horario de Clases</h2>
+                            <p class="text-gray-600 font-medium">Facultad de Ingeniería - Universidad de Carabobo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matriz de Horario Fija -->
+                <div class="tabla-horario-container">
+                    <table class="grid-horario">
+                        <thead>
+                            <tr>
+                                <th class="hora-col"><i class="fa-regular fa-clock mr-1"></i> Bloque</th>
+                                <th class="w-1/6">Lunes</th>
+                                <th class="w-1/6">Martes</th>
+                                <th class="w-1/6">Miércoles</th>
+                                <th class="w-1/6">Jueves</th>
+                                <th class="w-1/6">Viernes</th>
+                                <th class="w-1/6">Sábado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-horario-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- Leyenda de Materias en Exportación -->
+                <div id="export-legend" class="mt-8 pt-4 border-t border-gray-200">
+                    <h3 class="text-sm font-bold text-gray-700 uppercase tracking-wider mb-3">Materias Inscritas</h3>
+                    <div id="misMateriasList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VISTA: ADMIN (ACTUALIZAR BD) ================= -->
+        <div id="view-admin" class="hidden fade-in">
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-card border border-gray-100">
+                
+                <div class="flex items-start gap-5 mb-8 pb-6 border-b border-gray-100">
+                    <div class="bg-blue-50 p-4 rounded-full border border-blue-100">
+                        <i class="fa-solid fa-cloud-arrow-up text-ucblue text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 tracking-tight mb-1">Cargar Horarios del Semestre</h2>
+                        <p class="text-gray-500 text-sm">Actualiza la base de datos local extrayendo la información directamente de la publicación oficial de la Dirección de Asuntos Estudiantiles (DAE).</p>
+                    </div>
+                </div>
+                
+                <!-- Instrucciones Claras y Realistas -->
+                <div class="bg-blue-50/50 border border-blue-100 rounded-lg p-5 mb-8">
+                    <h3 class="font-semibold text-blue-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-ucblue"></i> Instrucciones de carga:
+                    </h3>
+                    <ol class="list-decimal ml-5 space-y-2 text-sm text-gray-700 font-medium">
+                        <li>Cuando estén disponibles, accede a la sección de horarios del semestre a cursar en la página de la Facultad o abre el documento oficial.</li>
+                        <li>Selecciona <b>todo el texto</b> de las materias y sus horarios (puedes usar <kbd class="bg-white border border-gray-300 rounded px-1.5 py-0.5 text-xs font-sans shadow-sm">Ctrl</kbd> + <kbd class="bg-white border border-gray-300 rounded px-1.5 py-0.5 text-xs font-sans shadow-sm">A</kbd> para seleccionar todo).</li>
+                        <li>Copia el texto seleccionado (<kbd class="bg-white border border-gray-300 rounded px-1.5 py-0.5 text-xs font-sans shadow-sm">Ctrl</kbd> + <kbd class="bg-white border border-gray-300 rounded px-1.5 py-0.5 text-xs font-sans shadow-sm">C</kbd>).</li>
+                        <li>Pega el texto copiado en el cuadro de texto inferior (<kbd class="bg-white border border-gray-300 rounded px-1.5 py-0.5 text-xs font-sans shadow-sm">Ctrl</kbd> + <kbd class="bg-white border border-gray-300 rounded px-1.5 py-0.5 text-xs font-sans shadow-sm">V</kbd>) y procesa.</li>
+                    </ol>
+                </div>
+                
+                <!-- Textarea con placeholder realista -->
+                <div class="mb-6 relative">
+                    <label class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Pegar texto de horarios aquí:</label>
+                    <textarea id="pdfTextInput" class="w-full h-72 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucblue focus:border-ucblue font-mono text-[11px] leading-relaxed text-gray-700 bg-[#fafafa] shadow-inner transition-all resize-y" placeholder="DI2013 FUNDAMENTOS DE DIBUJO PARA INGENIERÍA 01 PROF. ZAMORA R VICTOR L
+MA0800 SD3 MA0850 SD3 JU0800 SD3 JU0850 SD3
+DI2013 FUNDAMENTOS DE DIBUJO PARA INGENIERÍA 02 PROF. CAMPOS Z CESAR A
+MA1120 SD1 MA1210 SD1 JU1120 SD1 JU1210 SD1
+DI2013 FUNDAMENTOS DE DIBUJO PARA INGENIERÍA 03 PROF. CORALES H CARLOS J (CERRADA)
+JU0800 AVING JU0850 AVING JU0940 AVING JU1030 AVING
+DI2013 FUNDAMENTOS DE DIBUJO PARA INGENIERÍA 21 PROF. SEVERIAN G N
+JU0710 SD1 JU0800 SD1 VI1030 SD2 VI1120 SD2
+... (pega toda la matriz aquí)"></textarea>
+                </div>
+                
+                <!-- Botón Único de Acción -->
+                <div class="flex justify-end">
+                    <button onclick="procesarTextoPDF()" class="bg-ucblue hover:bg-ucblue-light text-white font-medium px-8 py-3 rounded-lg transition-colors shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-gears"></i> Procesar y Actualizar Base de Datos
+                    </button>
+                </div>
+
+                <!-- Log de Resultados -->
+                <div id="admin-log" class="mt-6 p-4 rounded-lg text-sm hidden border transition-all">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i id="admin-log-icon" class="fa-solid text-lg"></i>
+                        <h4 class="font-bold text-base" id="admin-log-title">Resultado</h4>
+                    </div>
+                    <p id="admin-log-text" class="text-gray-700 ml-7"></p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-auto py-8 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <p class="text-xs text-gray-500 font-medium">Herramienta no oficial. Los horarios mostrados dependen de los datos ingresados por el usuario.</p>
+            <p class="text-xs text-gray-400 mt-1">Diseñado para la Facultad de Ingeniería - Universidad de Carabobo</p>
+        </div>
+        
+        <!-- BOTÓN OCULTO PARA DESCARGAR EL HTML FUENTE -->
+        <button onclick="descargarHTML()" class="absolute bottom-2 right-4 text-gray-200 hover:text-gray-400 transition-colors p-2 text-sm" title="Descargar código fuente (.html)">
+            <i class="fa-solid fa-code"></i>
+        </button>
+    </footer>
+
+    <script>
+        // --- 1. CONFIGURACIÓN Y ESTADO ---
+        let baseDeDatosMaterias = JSON.parse(localStorage.getItem('uc_db_materias')) || [];
+        let misMaterias = JSON.parse(localStorage.getItem('uc_mis_materias')) || [];
+        
+        // Paleta de colores sólidos para relleno total de la celda
+        const coloresTemas = [
+            { bg: 'bg-[#BBDEFB]', text: 'text-[#0D47A1]' }, // Azul claro fuerte
+            { bg: 'bg-[#C8E6C9]', text: 'text-[#1B5E20]' }, // Verde
+            { bg: 'bg-[#FFE0B2]', text: 'text-[#E65100]' }, // Naranja
+            { bg: 'bg-[#E1BEE7]', text: 'text-[#4A148C]' }, // Morado
+            { bg: 'bg-[#B2EBF2]', text: 'text-[#006064]' }, // Cyan
+            { bg: 'bg-[#F8BBD0]', text: 'text-[#880E4F]' }, // Rosa
+            { bg: 'bg-[#DCEDC8]', text: 'text-[#33691E]' }, // Verde lima
+            { bg: 'bg-[#FFF9C4]', text: 'text-[#F57F17]' }  // Amarillo
+        ];
+
+        // Bloques Oficiales
+        const bloquesOficiales = [
+            { id: '0710', label: '07:10 - 08:00' },
+            { id: '0800', label: '08:00 - 08:50' },
+            { id: '0850', label: '08:50 - 09:40' },
+            { id: '0940', label: '09:40 - 10:30' },
+            { id: '1030', label: '10:30 - 11:20' },
+            { id: '1120', label: '11:20 - 12:10' },
+            { id: '1210', label: '12:10 - 13:00' },
+            { id: '1300', label: '13:00 - 13:50' },
+            { id: '1350', label: '13:50 - 14:40' },
+            { id: '1440', label: '14:40 - 15:30' },
+            { id: '1530', label: '15:30 - 16:20' },
+            { id: '1620', label: '16:20 - 17:10' },
+            { id: '1710', label: '17:10 - 18:00' }
+        ];
+
+        const diasSemana = ['LU', 'MA', 'MI', 'JU', 'VI', 'SA'];
+
+        // --- 2. NAVEGACIÓN ---
+        function switchTab(tabId) {
+            ['buscador', 'horario', 'admin'].forEach(id => {
+                document.getElementById(`view-${id}`).classList.add('hidden');
+                document.getElementById(`tab-${id}`).className = "whitespace-nowrap py-4 px-1 border-b-[3px] font-medium text-sm transition-colors border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 flex items-center gap-2";
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).className = "whitespace-nowrap py-4 px-1 border-b-[3px] font-semibold text-sm transition-colors border-ucblue text-ucblue flex items-center gap-2";
+
+            if(tabId === 'buscador') filterMaterias();
+            if(tabId === 'horario') renderMiHorario();
+        }
+
+        // --- 3. NOTIFICACIONES ---
+        function showToast(mensaje, tipo = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const config = {
+                success: { bg: 'bg-white', border: 'border-green-500', icon: 'fa-circle-check text-green-500', text: 'text-gray-800' },
+                error: { bg: 'bg-white', border: 'border-red-500', icon: 'fa-circle-exclamation text-red-500', text: 'text-gray-800' },
+                info: { bg: 'bg-white', border: 'border-blue-500', icon: 'fa-circle-info text-blue-500', text: 'text-gray-800' }
+            };
+
+            const c = config[tipo];
+            toast.className = `${c.bg} border-l-4 ${c.border} shadow-card rounded-r px-4 py-3 text-sm font-medium flex items-center gap-3 transform translate-x-full transition-transform duration-300 w-72`;
+            toast.innerHTML = `<i class="fa-solid ${c.icon} text-lg"></i> <div class="${c.text} line-clamp-2">${mensaje}</div>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-x-full'), 10);
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- 4. PARSER INTELIGENTE ---
+        function procesarTextoPDF() {
+            const texto = document.getElementById('pdfTextInput').value;
+            if (!texto.trim()) {
+                mostrarLogAdmin('Campo Vacío', 'Por favor pega el texto de la matriz de horarios en el cuadro.', 'error');
+                return;
+            }
+
+            const lineas = texto.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            const nuevasMaterias = [];
+            let materiaActual = null;
+            const regexCabecera = /^([A-Z0-9]{5,8})\s+(.+?)\s+(\d{2,3})\s+PROF\.\s+(.+)$/i;
+
+            for (let i = 0; i < lineas.length; i++) {
+                const linea = lineas[i];
+                const match = linea.match(regexCabecera);
+
+                if (match) {
+                    if (materiaActual && materiaActual.horarioRaw) nuevasMaterias.push(materiaActual);
+                    materiaActual = {
+                        id: Math.random().toString(36).substr(2, 9),
+                        codigo: match[1].toUpperCase(),
+                        nombre: match[2].trim(),
+                        seccion: match[3],
+                        profesor: match[4].trim(),
+                        horarioRaw: ""
+                    };
+                } else if (materiaActual && /(LU|MA|MI|JU|VI|SA)\d{4}/i.test(linea)) {
+                    materiaActual.horarioRaw += " " + linea;
+                }
+            }
+            if (materiaActual && materiaActual.horarioRaw) nuevasMaterias.push(materiaActual);
+
+            if (nuevasMaterias.length > 0) {
+                baseDeDatosMaterias = nuevasMaterias;
+                localStorage.setItem('uc_db_materias', JSON.stringify(baseDeDatosMaterias));
+                actualizarEstadoDB();
+                mostrarLogAdmin('¡Actualización Exitosa!', `Se procesaron <b>${nuevasMaterias.length}</b> materias.`, 'success');
+                document.getElementById('pdfTextInput').value = '';
+                showToast(`Se cargaron ${nuevasMaterias.length} materias`, 'success');
+            } else {
+                mostrarLogAdmin('Error', 'Formato incorrecto. Verifica el texto copiado.', 'error');
+            }
+        }
+
+        function mostrarLogAdmin(titulo, texto, tipo) {
+            const logBox = document.getElementById('admin-log');
+            const icon = document.getElementById('admin-log-icon');
+            logBox.classList.remove('hidden', 'bg-green-50', 'border-green-200', 'text-green-800', 'bg-red-50', 'border-red-200', 'text-red-800');
+            
+            if(tipo === 'success') {
+                logBox.classList.add('bg-green-50', 'border-green-200', 'text-green-900');
+                icon.className = 'fa-solid fa-circle-check text-green-600 text-xl';
+            } else {
+                logBox.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+                icon.className = 'fa-solid fa-circle-xmark text-red-600 text-xl';
+            }
+            document.getElementById('admin-log-title').innerText = titulo;
+            document.getElementById('admin-log-text').innerHTML = texto;
+        }
+
+        function actualizarEstadoDB() {
+            const statusBadge = document.getElementById('db-status');
+            if (baseDeDatosMaterias.length > 0) {
+                statusBadge.innerHTML = `<i class="fa-solid fa-check-circle text-green-400 mr-1"></i> ${baseDeDatosMaterias.length} materias`;
+            } else {
+                statusBadge.innerHTML = `Base de datos vacía`;
+            }
+        }
+
+        // --- 5. BUSCADOR ---
+        function parseBloquesHorario(horarioStr) {
+            const bloques = horarioStr.trim().split(/\s+/);
+            const parseado = [];
+            for (let i = 0; i < bloques.length; i += 2) {
+                if (bloques[i]) {
+                    const dia = bloques[i].substring(0, 2).toUpperCase();
+                    const hora = bloques[i].substring(2); 
+                    parseado.push({ dia, hora, aula: bloques[i+1] || 'S/A' });
+                }
+            }
+            return parseado;
+        }
+
+        function filterMaterias() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const prof = document.getElementById('profInput').value.toLowerCase();
+            const sec = document.getElementById('secInput').value.toLowerCase();
+
+            const filtradas = baseDeDatosMaterias.filter(m => {
+                return (m.codigo.toLowerCase().includes(search) || m.nombre.toLowerCase().includes(search)) &&
+                       m.profesor.toLowerCase().includes(prof) &&
+                       m.seccion.toLowerCase().includes(sec);
+            });
+
+            renderGridBuscador(filtradas);
+        }
+
+        function renderGridBuscador(materias) {
+            const grid = document.getElementById('materiasGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+
+            grid.innerHTML = '';
+            
+            if (baseDeDatosMaterias.length === 0) {
+                grid.classList.add('hidden'); emptyState.classList.remove('hidden'); emptyState.classList.add('flex');
+                resultsCount.innerText = "Base inactiva"; return;
+            }
+
+            if (materias.length === 0) {
+                grid.classList.add('hidden'); emptyState.classList.remove('hidden'); emptyState.classList.add('flex');
+                document.getElementById('emptyStateTitle').innerText = "Sin resultados";
+                resultsCount.innerText = "0 coincidencias"; return;
+            }
+
+            grid.classList.remove('hidden'); emptyState.classList.add('hidden'); emptyState.classList.remove('flex');
+            resultsCount.innerHTML = `Se encontraron <b>${materias.length}</b> materias`;
+
+            const diasMapa = { 'LU': 'Lun', 'MA': 'Mar', 'MI': 'Mié', 'JU': 'Jue', 'VI': 'Vie', 'SA': 'Sáb' };
+
+            materias.forEach(materia => {
+                const isAdded = misMaterias.some(m => m.id === materia.id);
+                const btnStyle = isAdded ? "bg-red-50 text-red-600 border-red-200 hover:bg-red-100" : "bg-white text-ucblue border-gray-200 hover:border-ucblue hover:bg-blue-50";
+                const btnIcon = isAdded ? "fa-minus" : "fa-plus";
+                const btnText = isAdded ? "Quitar de Horario" : "Añadir a Horario";
+
+                const bloques = parseBloquesHorario(materia.horarioRaw);
+                const horarioHTML = bloques.map(b => {
+                    const diaNombre = diasMapa[b.dia] || b.dia;
+                    const oficial = bloquesOficiales.find(bo => bo.id === b.hora);
+                    const horaFmt = oficial ? oficial.label.split(' - ')[0] : b.hora;
+                    return `<div class="text-[11px] text-gray-600 flex items-center justify-between border-b border-gray-100 last:border-0 py-1">
+                                <span><b class="text-gray-800">${diaNombre}</b> ${horaFmt}</span>
+                                <span class="text-gray-400"><i class="fa-solid fa-location-dot text-[9px] mr-1"></i>${b.aula}</span>
+                            </div>`;
+                }).join('');
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-xl shadow-card border ${isAdded ? 'border-ucblue ring-1 ring-ucblue' : 'border-gray-100'} flex flex-col relative transition-all duration-200`;
+                if(isAdded) card.innerHTML += `<div class="absolute top-3 right-3 bg-ucblue text-white text-[10px] font-bold px-2 py-0.5 rounded z-10"><i class="fa-solid fa-check"></i> Añadida</div>`;
+                
+                card.innerHTML += `
+                    <div class="px-5 py-4 border-b border-gray-100 flex flex-col gap-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-black text-ucblue bg-blue-50 border border-blue-100 px-2 py-1 rounded">${materia.codigo}</span>
+                            <span class="text-xs font-bold text-gray-600 bg-gray-100 border border-gray-200 px-2 py-1 rounded">Sec ${materia.seccion}</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-sm mt-2 leading-tight">${materia.nombre}</h3>
+                    </div>
+                    <div class="px-5 py-3 flex-grow bg-gray-50/30">
+                        <p class="text-xs text-gray-600 font-medium mb-3 flex items-start gap-2"><i class="fa-solid fa-chalkboard-user mt-0.5 text-gray-400"></i> <span class="leading-tight">${materia.profesor}</span></p>
+                        <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm">${horarioHTML}</div>
+                    </div>
+                    <div class="p-4 mt-auto border-t border-gray-100 bg-white">
+                        <button onclick="toggleMateria('${materia.id}')" class="w-full text-center text-sm font-semibold border transition py-2 rounded-lg flex justify-center items-center gap-2 ${btnStyle}">
+                            <i class="fa-solid ${btnIcon}"></i> ${btnText}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function clearFilters() { document.getElementById('searchInput').value = ''; document.getElementById('profInput').value = ''; document.getElementById('secInput').value = ''; filterMaterias(); }
+
+        // --- 6. LÓGICA DE LA MATRIZ "MI HORARIO" (RELLENO SÓLIDO) ---
+        function toggleMateria(id) {
+            const index = misMaterias.findIndex(m => m.id === id);
+            const materia = baseDeDatosMaterias.find(m => m.id === id);
+            
+            if (index > -1) {
+                misMaterias.splice(index, 1);
+                showToast(`Se removió ${materia.codigo}`, 'info');
+            } else {
+                materia.tema = coloresTemas[misMaterias.length % coloresTemas.length];
+                misMaterias.push(materia);
+                showToast(`Añadida al horario: ${materia.codigo}`, 'success');
+            }
+            localStorage.setItem('uc_mis_materias', JSON.stringify(misMaterias));
+            filterMaterias(); 
+            if(!document.getElementById('view-horario').classList.contains('hidden')) renderMiHorario();
+        }
+
+        function limpiarMiHorario() {
+            if(misMaterias.length === 0) return;
+            if(confirm("¿Estás seguro de que deseas limpiar toda la matriz de horario?")) {
+                misMaterias = []; localStorage.setItem('uc_mis_materias', JSON.stringify(misMaterias));
+                renderMiHorario(); filterMaterias(); showToast("Matriz borrada", "info");
+            }
+        }
+
+        function renderMiHorario() {
+            const tbody = document.getElementById('tabla-horario-body');
+            const lista = document.getElementById('misMateriasList');
+            tbody.innerHTML = ''; lista.innerHTML = '';
+
+            const matriz = {};
+            bloquesOficiales.forEach(b => { matriz[b.id] = { LU:[], MA:[], MI:[], JU:[], VI:[], SA:[] }; });
+            const horasExtra = new Set(); 
+
+            misMaterias.forEach(materia => {
+                const bloques = parseBloquesHorario(materia.horarioRaw);
+                bloques.forEach(b => {
+                    if (matriz[b.hora]) { if (matriz[b.hora][b.dia]) matriz[b.hora][b.dia].push({ ...materia, aula: b.aula }); }
+                    else {
+                        horasExtra.add(b.hora);
+                        if (!matriz[b.hora]) matriz[b.hora] = { LU:[], MA:[], MI:[], JU:[], VI:[], SA:[] };
+                        if (matriz[b.hora][b.dia]) matriz[b.hora][b.dia].push({ ...materia, aula: b.aula });
+                    }
+                });
+
+                lista.innerHTML += `
+                    <div class="${materia.tema.bg} p-3 rounded-lg relative shadow-sm border border-black/5 h-full">
+                        <button onclick="toggleMateria('${materia.id}')" class="hide-on-export absolute top-2 right-2 text-gray-500 hover:text-red-600 transition"><i class="fa-solid fa-xmark"></i></button>
+                        <div class="font-black text-sm ${materia.tema.text}">${materia.codigo} <span class="font-semibold text-xs opacity-75 ml-1">Sec ${materia.seccion}</span></div>
+                        <div class="text-xs font-semibold mt-1 ${materia.tema.text} opacity-90 line-clamp-2">${materia.nombre}</div>
+                    </div>
+                `;
+            });
+
+            let todasLasHoras = [...bloquesOficiales.map(b => b.id), ...Array.from(horasExtra)];
+            todasLasHoras.sort();
+
+            todasLasHoras.forEach(idHora => {
+                const tr = document.createElement('tr');
+                const oficial = bloquesOficiales.find(b => b.id === idHora);
+                tr.innerHTML = `<td class="hora-col">${oficial ? oficial.label : idHora}</td>`;
+                
+                diasSemana.forEach(dia => {
+                    const materiasEnCelda = matriz[idHora][dia];
+                    const td = document.createElement('td');
+                    
+                    if (materiasEnCelda && materiasEnCelda.length > 0) {
+                        const esChoque = materiasEnCelda.length > 1;
+                        if (esChoque) {
+                            td.innerHTML = `
+                                <div class="materia-bloque bg-red-600 text-white">
+                                    <i class="fa-solid fa-triangle-exclamation text-white mb-0.5 text-[10px]"></i>
+                                    <span class="font-bold text-[9px] uppercase tracking-wide">Choque</span>
+                                    <span class="text-[9px] font-medium mt-0.5 leading-tight">${materiasEnCelda.map(m=>m.codigo).join('<br>')}</span>
+                                </div>
+                            `;
+                        } else {
+                            const m = materiasEnCelda[0];
+                            td.innerHTML = `
+                                <div class="materia-bloque ${m.tema.bg} ${m.tema.text}">
+                                    <span class="font-bold text-xs tracking-tight">${m.codigo}</span>
+                                    <span class="text-[9px] font-medium opacity-80">Sec: ${m.seccion}</span>
+                                    <span class="text-[10px] mt-0.5 font-bold"><i class="fa-solid fa-location-dot text-[8px] mr-1 opacity-70"></i>${m.aula}</span>
+                                </div>
+                            `;
+                        }
+                    } else {
+                        td.className = "hover:bg-gray-50/50 transition-colors";
+                    }
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            if(misMaterias.length === 0) lista.innerHTML = `<div class="col-span-full text-center py-4 text-gray-400 text-sm">Ninguna materia inscrita.</div>`;
+        }
+
+        // --- 7. EXPORTACIÓN OPTIMIZADA ---
+        function exportarHorario(formato) {
+            if(misMaterias.length === 0) { showToast("Añade materias antes de exportar", "error"); return; }
+            
+            const btnPdf = document.getElementById('btn-export-pdf');
+            const btnPng = document.getElementById('btn-export-png');
+            btnPdf.disabled = true; btnPng.disabled = true;
+            
+            showToast(`Preparando ${formato.toUpperCase()}...`, "info");
+            
+            const areaAExportar = document.getElementById('horario-export-area');
+            const header = document.getElementById('export-header');
+            const btnsBorrar = document.querySelectorAll('.hide-on-export');
+
+            // Preparación visual
+            header.classList.remove('hidden');
+            btnsBorrar.forEach(btn => btn.style.display = 'none');
+            areaAExportar.style.borderRadius = '0'; 
+            areaAExportar.style.border = 'none'; 
+            areaAExportar.style.boxShadow = 'none';
+
+            // Pequeño timeout para permitir que el DOM se repinte sin los botones de borrar
+            setTimeout(() => {
+                html2canvas(areaAExportar, { 
+                    scale: 1.5, // Reducido de 2 a 1.5 para mayor velocidad sin perder mucha calidad
+                    backgroundColor: '#ffffff', 
+                    logging: false,
+                    useCORS: true // Ayuda con la carga rápida de iconos si los hubiera
+                }).then(canvas => {
+                    // Restaurar UI inmediatamente
+                    header.classList.add('hidden');
+                    btnsBorrar.forEach(btn => btn.style.display = 'block');
+                    areaAExportar.style.borderRadius = '0.75rem'; 
+                    areaAExportar.style.border = '1px solid #E2E8F0'; 
+                    areaAExportar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.06)';
+                    btnPdf.disabled = false; btnPng.disabled = false;
+
+                    const imgData = canvas.toDataURL('image/png', 1.0);
+                    
+                    if (formato === 'png') {
+                        const enlace = document.createElement('a');
+                        enlace.download = 'Mi_Horario_FACING_UC.png';
+                        enlace.href = imgData;
+                        enlace.click();
+                        showToast("¡Imagen descargada con éxito!", "success");
+                    } else if (formato === 'pdf') {
+                        // Optimización de jsPDF
+                        const { jsPDF } = window.jspdf;
+                        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+                        
+                        const pdfWidth = pdf.internal.pageSize.getWidth();
+                        // Calcular altura proporcional sin usar getImageProperties (más rápido)
+                        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+                        
+                        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight, '', 'FAST');
+                        pdf.save('Mi_Horario_FACING_UC.pdf');
+                        showToast("¡PDF descargado con éxito!", "success");
+                    }
+                }).catch(err => {
+                    console.error(err); 
+                    showToast("Error al generar archivo", "error");
+                    header.classList.add('hidden'); 
+                    btnsBorrar.forEach(btn => btn.style.display = 'block');
+                    btnPdf.disabled = false; btnPng.disabled = false;
+                });
+            }, 100); // 100ms de respiro para el navegador
+        }
+
+        // --- 8. DESCARGAR CÓDIGO HTML PARA HOSTING ---
+        function descargarHTML() {
+            const clone = document.documentElement.cloneNode(true);
+            
+            const cleanTbody = clone.querySelector('#tabla-horario-body');
+            const cleanGrid = clone.querySelector('#materiasGrid');
+            const cleanList = clone.querySelector('#misMateriasList');
+            if(cleanTbody) cleanTbody.innerHTML = '';
+            if(cleanGrid) cleanGrid.innerHTML = '';
+            if(cleanList) cleanList.innerHTML = '';
+            
+            const htmlContent = "<!DOCTYPE html>\n<html lang=\"es\">\n" + clone.innerHTML + "\n</html>";
+            
+            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+            const enlace = document.createElement('a');
+            enlace.href = URL.createObjectURL(blob);
+            enlace.download = 'horarios_facing_uc.html';
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            
+            showToast("Código HTML descargado. ¡Listo para subir!", "info");
+        }
+
+        // --- Inicialización ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('searchInput').addEventListener('input', filterMaterias);
+            document.getElementById('profInput').addEventListener('input', filterMaterias);
+            document.getElementById('secInput').addEventListener('input', filterMaterias);
+            
+            actualizarEstadoDB();
+            filterMaterias();
+        });
+
+    </script>
+
+</body>
+</html>
